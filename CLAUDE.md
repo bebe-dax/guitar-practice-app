@@ -46,6 +46,15 @@
 - docs/technical-design.md: 技術設計書
 - docs/Mockup/: UIモックアップ（index.html / styles.css / app.js）
 
+## セキュリティオーディット時のサンドボックス
+
+- `security-audit`スキルでの監査中、対象コードのビルド・テスト・PoC実行など「対象コードを実際に動かす」操作は、必ず`docker/docker-compose.audit.yml`経由で実行する（ネットワーク遮断・read-only・リソース制限付き）。
+  ```bash
+  docker compose -f docker/docker-compose.audit.yml run --rm audit <command>
+  ```
+- 初回・依存更新時は先に開発用サンドボックス（`docker/docker-compose.yml`）側で`npm install`してLinux用`node_modules`を用意しておく。
+- Claude Code自身（エージェントの対話・調査）はこのサンドボックスの対象外。ホストまたは開発用サンドボックス（ネットワークあり）で動作させ、対象コード実行の瞬間だけこのサンドボックスに委譲する。
+
 ## ディレクトリ構成の方針
 
 - 単一プロジェクト構成（`src/` がアプリ本体）。`docs/`・Firebase設定ファイル

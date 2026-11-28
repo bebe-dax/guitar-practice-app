@@ -11,6 +11,9 @@
 /.pnp
 .pnp.*
 
+# agent skills (restore via `npx skills install`; see skills-lock.json)
+/.agents
+
 # testing
 /coverage
 
