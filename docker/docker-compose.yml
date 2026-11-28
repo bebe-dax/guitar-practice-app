@@ -1,0 +1,27 @@
+services:
+  sandbox:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: guitar-practice-app-sandbox
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+      - sandbox_node_modules:/workspace/node_modules
+      - sandbox_next_cache:/workspace/.next
+      - agent_home:/home/agent
+    env_file:
+      - ../.env.local
+    ports:
+      - "3000:3000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stdin_open: true
+    tty: true
+
+volumes:
+  sandbox_node_modules:
+  sandbox_next_cache:
+  agent_home:

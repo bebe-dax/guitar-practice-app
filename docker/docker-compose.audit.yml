@@ -1,0 +1,29 @@
+services:
+  audit:
+    image: node:24-bookworm-slim
+    user: node
+    entrypoint: ["/workspace-ro/docker/audit-entrypoint.sh"]
+    read_only: true
+    network_mode: none
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 256
+    mem_limit: 2g
+    cpus: 2
+    tmpfs:
+      - /tmp:size=256m
+      - /scratch:size=1g,exec
+    volumes:
+      - ..:/workspace-ro:ro
+      - sandbox_node_modules:/scratch/node_modules:ro
+    environment:
+      HOME: /scratch/home
+      TMPDIR: /scratch/tmp
+      AUDIT_TIMEOUT: "300"
+
+volumes:
+  sandbox_node_modules:
+    external: true
+    name: docker_sandbox_node_modules
